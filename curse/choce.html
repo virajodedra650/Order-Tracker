@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Details</title>
+  <link rel="stylesheet" href="choice.css">
+  
+  <style>
+    /* The fix for the logo being cut: 
+    Increased size and ensured it fits completely within the box.
+    */
+    .client-logo-img {
+      width: 100px; /* Increased size to give logo more space */
+      height: 60px; /* Increased size to give logo more space */
+      max-width: 100%; 
+      max-height: 100%;
+      border-radius: 4px;
+      object-fit: contain; /* Ensures the entire image is visible without cropping */
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    .detail-row {
+      display: flex;
+      align-items: center; /* Vertically aligns logo and text */
+      margin-bottom: 8px;
+    }
+    .detail-label {
+      font-weight: bold;
+      margin-right: 5px;
+    }
+    .detail-value {
+        /* Add styling for the actual value text if needed */
+    }
+  </style>
+  </head>
+<body>
+  <div class="order-details-container">
+    <h1>Order Details</h1>
+    <div id="orderDetails"></div>
+    <button class="back-link" id="backBtn"> Back</button>
+  </div>
+  <script>
+  (function() {
+    function goBack() {
+      window.location.href = 'choice.html';
+    }
+    var backBtn = document.getElementById('backBtn');
+    if (backBtn) backBtn.addEventListener('click', goBack);
+
+    function getOrderIdFromUrl() {
+      var params = new URLSearchParams(window.location.search);
+      return params.get('orderId');
+    }
+
+    function safeText(el, text) {
+      if (el) el.textContent = text == null ? '' : String(text);
+    }
+    
+    // =================================================================
+    // CONFIGURATION - ADDED LOGO BASE URL
+    // =================================================================
+    var API_URL = 'http://192.168.1.69:5501/orders_by_line/1';
+    var LOGO_BASE_URL = 'http://192.168.1.69:5501/get_logo/'; // <-- LOGO API BASE URL
+    var CLIENT_ID = extractClientIdFromApiUrl(API_URL);
+
+    function extractClientIdFromApiUrl(url) {
+      try {
+        var u = new URL(url);
+        // 1) Query params
+        var qpKeys = ['client_id', 'clientId', 'client', 'cid', 'tenant', 'tenant_id', 'tenantId'];
+        for (var i = 0; i < qpKeys.length; i++) {
+          var val = u.searchParams.get(qpKeys[i]);
+          if (val) return String(val).trim();
+        }
+        // 2) Path segments like /orders_by_line/{id} or /clients/{id}
+        var parts = u.pathname.split('/').filter(Boolean);
+        var lookFor = ['client', 'clients', 'tenant', 'tenants', 'customer', 'customers', 'orders_by_line'];
+        for (var j = 0; j < parts.length; j++) {
+          var seg = parts[j].toLowerCase();
+          if (lookFor.indexOf(seg) !== -1 && j + 1 < parts.length) {
+            var candidate = String(parts[j + 1]).trim();
+            // Assuming the value after /orders_by_line/ is the client ID in this context
+            if (candidate && !/^(orders?|by_line)$/i.test(candidate)) {
+              return candidate;
+            }
+          }
+        }
+        // 3) Subdomain style e.g., acme.api.example.com
+        var host = u.hostname || '';
+        if (host && !/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+          var labels = host.split('.');
+          if (labels.length > 2) {
+            var first = labels[0];
+            if (first && first.toLowerCase() !== 'www' && first.toLowerCase() !== 'api') {
+              return first;
+            }
+          }
+        }
+        // Not found
+        return '';
+      } catch (e) {
+        // Fallback: look for /client(s)?/{id} or /tenant(s)?/{id}
+        var m = String(url || '').match(/\/clients?\/([^\/?#]+)/i) || String(url || '').match(/\/tenants?\/([^\/?#]+)/i);
+        return m ? m[1] : '';
+      }
+    }
+
+    function deriveCompanyName(raw) {
+      var c = (raw == null ? '' : String(raw)).trim();
+      if (!c || c.toUpperCase() === 'N/A' || c.toUpperCase() === 'NA') {
+        var fallback = String(CLIENT_ID || '').trim();
+        return fallback || 'N/A';
+      }
+      return c;
+    }
+
+    function displayOrderDetails(order) {
+      var container = document.getElementById('orderDetails');
+      if (!container) return;
+      container.innerHTML = '';
+      if (!order) {
+        var p = document.createElement('p');
+        p.textContent = 'Order not found.';
+        container.appendChild(p);
+        return;
+      }
+      
+      // Image
+      if (order.image) {
+        var imgWrap = document.createElement('div');
+        imgWrap.style.textAlign = 'center';
+        var img = document.createElement('img');
+        img.className = 'small-page-img';
+        img.alt = order.name || 'Product';
+        img.src = order.image;
+        imgWrap.appendChild(img);
+        container.appendChild(imgWrap);
+      }
+      
+      // =================================================================
+      // CUSTOM ROW FUNCTION WITH LOGO LOGIC
+      // =================================================================
+      function row(label, value, isCompanyRow) {
+        var div = document.createElement('div');
+        div.className = 'detail-row';
+        
+        // --- Company/Client ID Row: Insert Logo ---
+        if (isCompanyRow && CLIENT_ID) {
+            var logoUrl = LOGO_BASE_URL + CLIENT_ID; // Construct the URL
+            var logoImg = document.createElement('img');
+            logoImg.className = 'client-logo-img';
+            logoImg.alt = 'Client Logo';
+            logoImg.src = logoUrl;
+            
+            // Append the logo image before the label/value
+            div.appendChild(logoImg);
+        }
+
+        var spanLabel = document.createElement('span');
+        spanLabel.className = 'detail-label';
+        spanLabel.textContent = label;
+        
+        var spanValue = document.createElement('span');
+        spanValue.className = 'detail-value';
+        safeText(spanValue, value);
+        
+        div.appendChild(spanLabel);
+        div.appendChild(spanValue);
+        return div;
+      }
+      
+      // =================================================================
+      // RENDER ROWS - PASS TRUE FOR THE COMPANY ROW
+      // =================================================================
+      container.appendChild(row('Order ID:', order.id));
+      container.appendChild(row('Product Name:', order.name));
+      // This is the row that will have the logo:
+      container.appendChild(row('Company:', deriveCompanyName(order.company), true)); 
+      container.appendChild(row('Date:', order.date || 'N/A'));
+    }
+
+    function normalize(o) {
+      o = o || {};
+      return {
+        id: o.id != null ? o.id : (o.orderId != null ? o.orderId : (o.code != null ? o.code : '')),
+        code: o.code != null ? o.code : (o.internalCode != null ? o.internalCode : ''),
+        name: o.name != null ? o.name : (o.productName != null ? o.productName : ''),
+        price: o.price != null ? o.price : (o.amount != null ? o.amount : ''),
+        company: o.company != null ? o.company : (o.vendor != null ? o.vendor : ''),
+        date: o.date != null ? o.date : (o.createdAt != null ? o.createdAt : ''),
+        image: o.image != null ? o.image : (o.imageUrl != null ? o.imageUrl : '')
+      };
+    }
+
+    async function fetchOrderById(orderId) {
+      try {
+        var cached = sessionStorage.getItem('selectedOrder');
+        if (cached) {
+          try {
+            var parsed = JSON.parse(cached);
+            if (String(parsed && parsed.id) === String(orderId)) return normalize(parsed);
+          } catch (_) {}
+        }
+      } catch (_) {}
+      try {
+        var res = await fetch(API_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Failed to fetch');
+        var data = await res.json();
+        // Assuming the order API returns a list of orders, and we find the one we need.
+        var list = Array.isArray(data) ? data : (Array.isArray(data && data.orders) ? data.orders : []);
+        var found = list.find(function(o){ 
+            // Normalize the ID field for comparison
+            var normalizedId = o.orderId || o.id || o.order_id || '';
+            return String(normalizedId) === String(orderId); 
+        });
+        return found ? normalize(found) : null;
+      } catch (e) {
+        console.error('order fetch error', e);
+        return null;
+      }
+    }
+
+    (async function init() {
+      var orderId = getOrderIdFromUrl();
+      if (!orderId) { displayOrderDetails(null); return; }
+      var order = await fetchOrderById(orderId);
+      displayOrderDetails(order);
+    })();
+  })();
+  </script>
+</body>
+</html>

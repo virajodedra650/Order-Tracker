@@ -1,0 +1,2803 @@
+/* http192.168.1.695501staticimagesProduct_ImagesRTO-06.png
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="choice.css">
+  <style>
+    /* Your existing CSS remains the same */
+    .client-logo-img {
+      width: 60px; 
+      height: 60px;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+    
+    .header-info {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 20px;
+        font-size: 20px;
+        color: #777;
+    }
+    
+    .sub-order-grid {
+        background: rgb(255, 255, 255);
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(8px); 
+        background-color: #fff3f3;
+        margin-top: 20px;
+    }
+    
+   .sub-order-card {
+    background: rgb(255, 255, 255);
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 250px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: #333;
+    font-weight: 600;
+}
+    
+   .sub-order-image-placeholder { width: 400px; height: 190px; background-color: #ffffff; border-radius: 8px; flex-shrink: 0; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 1rem; overflow: hidden; }
+    
+    .sub-order-card .details-wrapper {
+        flex-grow: 1;
+        width: 100%;
+        text-align: left;
+    }
+    
+    .sub-order-card div {
+        margin-bottom: 5px;
+    }
+    
+    .sub-order-card .label {
+        font-weight: bold;
+        color: #555;
+        display: inline-block;
+        min-width: 90px; 
+    }
+    
+    .sub-order-card .value {
+        color: #333;
+        font-weight: 600;
+        word-break: break-all;
+    }
+    
+    .back-link {
+        background: rgb(255, 255, 255);
+        border: 2px solid #aa00ff;
+        color: #aa00ff;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 12px 24px;
+        margin-top: 20px;
+        cursor: pointer;
+        text-align: center;
+        display: inline-block;
+        transition: all 0.3s ease;
+        border-radius: 25px;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .back-link:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba(170, 0, 255, 0.4);
+    }
+    
+    .back-link:hover {
+        color: #0056b3;
+        text-decoration: underline;
+    }
+
+    #productDetailView {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff;
+        z-index: 1000;
+        overflow-y: auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    
+    #productDetailView .order-details-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding-top: 0;
+    }
+    
+    .full-detail-image {
+        width: 100%;
+        max-width: 400px;
+        height: 150px;
+        object-fit: contain;
+        background-color: #e9ecef;
+        border-radius: 8px;
+        margin: 20px auto;
+        display: block;
+    }
+    
+    .detail-section {
+        border: 1px solid #eee;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .detail-section h3 {
+        margin-top: 0;
+        color: #333;
+        font-size: 1.1em;
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+    }
+    
+    #productDetailContent h2 {
+        font-size: 1.5em;
+        text-align: center; 
+        margin-top: 0;
+        margin-bottom: 15px;
+        color: #007bff;
+        display: none; 
+    }
+
+    #clientNotesContainer {
+        border: 1px dashed #ffc107;
+        padding: 15px;
+        margin-bottom: 20px;
+        background-color: #fffbe6;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    
+    #clientNotesContainer h4 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        color: #856404;
+        font-size: 16px;
+    }
+    
+    .client-notes-content {
+        white-space: pre-wrap;
+        line-height: 1.5;
+        color: #555;
+        font-family: inherit;
+    }
+    
+    .notes-fetch-warning {
+        border: 2px solid #dc3545;
+        padding: 10px;
+        margin-bottom: 20px;
+        background-color: #f8d7da;
+        color: #721c24;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+    
+    .no-notes-placeholder {
+        padding: 10px 0;
+        font-size: 14px;
+        color: #777;
+        font-style: italic;
+        text-align: center;
+        border-top: 1px dotted #ccc;
+        border-bottom: 1px dotted #ccc;
+        margin-bottom: 20px;
+    }
+
+    .product-notes-top {
+        margin-bottom: 15px;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        border: 2px solid #5a6fdb;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .product-notes-top h5 {
+        margin: 0 0 8px 0;
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+    
+    .product-note-item-top {
+        padding: 6px 0;
+        font-size: 22px;
+        color: white;
+        line-height: 1.3;
+        text-align: center;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+        border-bottom: 1px dashed rgba(255,255,255,0.3);
+    }
+    
+    .product-note-item-top:last-child {
+        border-bottom: none;
+    }
+
+    /* FINISH BADGE STYLES */
+    .finish-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+        z-index: 10;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .finish-rose-gold {
+        background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+    }
+    
+    .finish-jet-black {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+    
+    .finish-cp {
+        background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+    }
+    
+    .finish-rg-black {
+        background: linear-gradient(135deg, #ff6b6b 0%, #2c3e50 100%);
+    }
+    
+    .finish-black {
+        background: linear-gradient(135deg, #1a1a1a 0%, #404040 100%);
+    }
+    
+    .finish-gold {
+        background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        color: #333;
+    }
+    
+    .finish-antique {
+        background: linear-gradient(135deg, #8b7355 0%, #a68a64 100%);
+    }
+    
+    .finish-diamond {
+        background: linear-gradient(135deg, #b9f2ff 0%, #e6f7ff 100%);
+        color: #333;
+    }
+
+    /* FINISH CHANGE HEADER */
+    .finish-change-header {
+        font-size: 1.4em;
+        font-weight: bold;
+        color: #333;
+        margin: 25px 0 15px 0;
+        padding: 12px 15px;
+        text-align: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        border-left: 5px solid #ffd700;
+    }
+
+    /* UPDATED STYLES FOR SERIES GROUPING IN ROWS */
+    .series-group {
+        margin-bottom: 40px;
+        padding: 0 10px;
+    }
+    
+    .series-header {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 20px;
+        padding: 15px;
+        text-align: center;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .other-products-header {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 20px;
+        padding: 15px;
+        text-align: center;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .series-products-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .product-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .ungrouped-products-section {
+        margin-bottom: 40px;
+        padding: 0 10px;
+    }
+
+    .series-divider {
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #ff6b6b, transparent);
+        margin: 30px 0;
+        border: none;
+    }
+
+    /* NEW STYLES FOR SERIES AND FINISH BUTTONS */
+    .series-buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    justify-content: center;
+}
+
+/* BUTTON DESIGN */
+.series-button {
+    position: relative;
+    padding: 12px 28px;
+    border: none;
+    outline: none;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #000000, #000000);
+    cursor: pointer;
+    transition: all 0.35s ease;
+    box-shadow: 0 6px 20px rgba(115, 0, 255, 0.4);
+    overflow: hidden;
+}
+
+/* SHINY GLOW EFFECT */
+.series-button::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent 70%);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.4s ease;
+}
+
+/* HOVER MAGIC */
+.series-button:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.series-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(115, 0, 255, 0.5);
+}
+
+/* ACTIVE STATE */
+.series-button.active {
+    background: linear-gradient(135deg, #ff00c8, #7300ff);
+    box-shadow: 0 0 30px rgba(255, 0, 200, 0.6);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* ANIMATED BORDER GLOW */
+.series-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50px;
+    padding: 2px;
+    background: linear-gradient(90deg, #00e1ff, #7300ff, #ff00c8, #00e1ff);
+    background-size: 300% 300%;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: destination-out;
+    animation: borderGlow 3s linear infinite;
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+    
+    .finish-buttons-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        border: 1px solid #e9ecef;
+        display: none;
+    }
+    
+    .finish-button {
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        border: 2px solid transparent;
+    }
+    
+    .finish-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    
+    .finish-button.active {
+        border: 2px solid #fff;
+        box-shadow: 0 0 0 2px #333;
+    }
+
+    .view-all-button {
+        padding: 10px 20px;
+        border: 2px solid #28a745;
+        background: white;
+        color: #28a745;
+        border-radius: 25px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .view-all-button:hover {
+        background: #28a745;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .view-all-button.active {
+        background: #28a745;
+        color: white;
+        box-shadow: 0 4px 15px rgba(40,167,69,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="order-details-container">
+    <h1>Product Details</h1>
+    <div id="seriesButtonsContainer" class="series-buttons-container"></div>
+    <div id="finishButtonsContainer" class="finish-buttons-container"></div>
+    <div id="orderDetails"></div>
+    <button class="back-link" id="backBtn"> Back </button>
+  </div>
+
+  <div id="productDetailView" style="display: none;">
+    <button id="closeDetailBtn" class="back-link">← Back</button>
+    <div id="productDetailContent" class="order-details-container">
+        </div>
+  </div>
+
+  <script> 
+  (function() {
+    function goBack() {
+      window.location.href = 'choice.html';
+    }
+    var backBtn = document.getElementById('backBtn');
+    if (backBtn) backBtn.addEventListener('click', goBack);
+
+    var closeDetailBtn = document.getElementById('closeDetailBtn');
+    if (closeDetailBtn) closeDetailBtn.addEventListener('click', hideProductDetail);
+
+    function getOrderIdFromUrl() {
+      var params = new URLSearchParams(window.location.search);
+      return params.get('orderId');
+    }
+
+   // =================================================================
+// FIXED SERIES MAPPING - WITH SERIES NAMES FOR MATCHING
+// =================================================================
+const seriesMap = {
+   'RATTON': 'RTO',   'ASSCHER': 'ASC', 'GIZA': 'GIA',
+    'PAN': 'PAN',      'MANZA': 'MZA',   'UVA': 'UVA',
+    'SPINAL': 'SPL',   'OLIVIA': 'OLI', 'OPAL': 'OPL',
+    'EIFFEL': 'EFL',   'TORO': 'TRO',   'CONCRO': 'CRO',
+    'TOPAZ': 'TPZ',    'ORBIT': 'ORB',   'CRYSTAL': 'CRT',
+    'RUBY': 'RN',      'RHYNO': 'RyN','CERAMIC':'CERAMIC', 
+    'GLASS': 'GLASS','GRAB BAR':'GRAB BAR','TOILET BRUSH ':' TOILET BRUSH HOLDER',
+    'KHUTI':'KHUTI','CORER&SHELF PVD ':'R-','CORER&SHELF HEAVY':'H-',
+    'TUMBLER': 'PYR-03',   'LSD': 'PYR-07',   'SOAP DISH': '-02'
+};
+
+// =================================================================
+// FINISH TYPE MAPPING - FIXED VERSION
+// =================================================================
+const finishMap = {
+    'R-': { name: 'ROSE GOLD', class: 'finish-rose-gold' },
+    'ZB-': { name: 'JET BLACK', class: 'finish-jet-black' },
+    'ZBH': { name: 'JET BLACK', class: 'finish-jet-black' },
+    'RTO':{ name: 'CP',class:'FINISH-CP'},
+    'D': { name: 'RG/BLACK', class: 'finish-rg-black' },
+    'B': { name: 'BLACK', class: 'finish-black' },
+    'G-': { name: 'GOLD', class: 'finish-gold' },
+    'AB-': { name: 'ANTIQUE FINISH', class: 'finish-antique' },
+    'GH': { name: 'GOLD', class: 'finish-gold' },
+    'R': { name: 'ROSE GOLD', class: 'finish-rose-gold' },
+    'G': { name: 'GOLD', class: 'finish-gold' },
+    'ZB': { name: 'JET BLACK', class: 'finish-jet-black' },
+    'AB': { name: 'ANTIQUE FINISH', class: 'finish-antique' }
+};
+
+// Default finish for products without prefix
+const defaultFinish = { name: 'CP', class: 'finish-cp' };
+
+// =================================================================
+// FUNCTION TO GET FINISH TYPE FROM PRODUCT CODE - FIXED VERSION
+// =================================================================
+function getProductFinish(productCode) {
+    if (!productCode) return defaultFinish;
+    
+    const productCodeUpper = productCode.toUpperCase().trim();
+    
+    // NEW: If product starts with R- AND contains X, use CP finish
+    if (productCodeUpper.startsWith('R-') && productCodeUpper.includes('X')) {
+        return defaultFinish;
+    }
+    
+    // Check for multi-character prefixes with hyphen first
+    const prefixesWithHyphen = ['R-', 'G-', 'ZB-', 'AB-'];
+    for (const prefix of prefixesWithHyphen) {
+        if (productCodeUpper.startsWith(prefix)) {
+            return finishMap[prefix];
+        }
+    }
+    
+    // Check for other multi-character prefixes
+    const multiCharPrefixes = ['ZBH', 'GH', 'ZB', 'AB'];
+    for (const prefix of multiCharPrefixes) {
+        if (productCodeUpper.startsWith(prefix)) {
+            return finishMap[prefix];
+        }
+    }
+    
+    // Check for single character prefixes
+    const firstChar = productCodeUpper.charAt(0);
+    const singleCharPrefixes = ['R-', 'G', 'B', 'D'];
+    for (const prefix of singleCharPrefixes) {
+        if (firstChar === prefix) {
+            return finishMap[prefix];
+        }
+    }
+    
+    return defaultFinish;
+}
+
+// =================================================================
+// FIXED: Get relevant notes for a specific product - SHOW ONLY MATCHING LINES
+// =================================================================
+function getProductRelevantNotes(productCode, clientNotes) {
+    if (!productCode || !clientNotes) return [];
+    
+    const relevantNotes = [];
+    const productCodeUpper = productCode.toUpperCase();
+    
+    // Split notes into individual sub-notes (each line)
+    const subNotes = clientNotes.split('\n')
+        .map(note => note.trim())
+        .filter(note => note.length > 0 && note !== '.');
+    
+    // Find which series this product belongs to
+    let matchedSeries = '';
+    Object.keys(seriesMap).forEach(seriesName => {
+        const seriesCode = seriesMap[seriesName];
+        if (productCodeUpper.includes(seriesCode.toUpperCase())) {
+            matchedSeries = seriesName;
+        }
+    });
+    
+    // If we found a matching series, look for notes containing that series name
+    if (matchedSeries) {
+        subNotes.forEach(note => {
+            // Check if note contains the series name (case insensitive)
+            if (note.toUpperCase().includes(matchedSeries.toUpperCase())) {
+                relevantNotes.push(note);
+            }
+        });
+    }
+    
+    return relevantNotes;
+}
+
+    // =================================================================
+    // CONFIGURATION - API ENDPOINTS
+    // =================================================================
+    var LIST_API_URL = 'http://192.168.1.69:5501/orders_by_line/1';
+    var DETAIL_API_BASE_URL = 'http://192.168.1.69:5501/order_details/';
+    var CLIENT_NOTES_BASE_URL = 'http://192.168.1.69:5501/client_notes/';
+    var PRODUCT_IMAGE_BASE_URL = 'http://192.168.1.69:5501/static/images/Product_Images/';
+
+    function getProductImageUrl(code) {
+        if (!code) return '';
+        var c = String(code).trim();
+        if (!c || c.toUpperCase() === 'N/A') return '';
+        return PRODUCT_IMAGE_BASE_URL + encodeURIComponent(c) + '.png';
+    }
+    
+    // =================================================================
+    // NEW: Function to determine which series a product belongs to
+    // =================================================================
+    function getProductSeries(productCode) {
+        if (!productCode) return null;
+        
+        const productCodeUpper = productCode.toUpperCase();
+        
+        // Check each series mapping
+        for (const [seriesName, seriesCode] of Object.entries(seriesMap)) {
+            // Skip the excluded series (TUMBLER, LSD, SOAP DISH)
+            if (['TUMBLER', 'LSD', 'SOAP DISH'].includes(seriesName)) continue;
+            
+            if (productCodeUpper.includes(seriesCode.toUpperCase())) {
+                return seriesName;
+            }
+        }
+        
+        return null;
+    }
+    
+    // =================================================================
+    // NEW: Function to sort products by series and product code
+    // =================================================================
+    function sortAndGroupProducts(products) {
+        // Group products by series
+        const seriesGroups = {};
+        const ungroupedProducts = [];
+        
+        products.forEach(product => {
+            const series = getProductSeries(product.productCode);
+            
+            if (series) {
+                if (!seriesGroups[series]) {
+                    seriesGroups[series] = [];
+                }
+                seriesGroups[series].push(product);
+            } else {
+                ungroupedProducts.push(product);
+            }
+        });
+        
+        // Sort products within each series by product code
+        Object.keys(seriesGroups).forEach(series => {
+            seriesGroups[series].sort((a, b) => {
+                return a.productCode.localeCompare(b.productCode);
+            });
+        });
+        
+        return { seriesGroups, ungroupedProducts };
+    }
+
+    // =================================================================
+    // NEW: Function to chunk array into rows
+    // =================================================================
+    function chunkArray(array, chunkSize) {
+        const chunks = [];
+        for (let i = 0; i < array.length; i += chunkSize) {
+            chunks.push(array.slice(i, i + chunkSize));
+        }
+        return chunks;
+    }
+    
+    // =================================================================
+    // Scope variables to store Client Notes
+    // =================================================================
+    let currentClientNotes = '';
+    let currentClientId = ''; 
+    let currentSeriesGroups = {};
+    let currentUngroupedProducts = [];
+    let selectedSeries = null;
+    let selectedFinish = null;
+
+    // =================================================================
+    // Utility to extract Client ID from the selected order object.
+    // =================================================================
+    function getClientIdFromOrder(order) {
+        if (!order) return '';
+        return String(order.clientId || order.client_id || order.client || '').trim();
+    }
+
+    // =================================================================
+    // CLIENT NOTES FETCHING (Uses the specific Client ID)
+    // =================================================================
+    async function fetchClientNotes(clientId) {
+        if (!clientId) {
+            console.error('CLIENT_ID is empty. Cannot fetch notes.');
+            return '';
+        }
+        
+        try {
+            const NOTES_URL = CLIENT_NOTES_BASE_URL + encodeURIComponent(clientId);
+            var res = await fetch(NOTES_URL, { cache: 'no-store' });
+            
+            if (!res.ok) {
+                return `no notes for this order: `;
+            }
+            
+            try {
+                const data = await res.clone().json(); 
+                
+                if (data && (data.notes || data.clientNotes)) {
+                    return String(data.notes || data.clientNotes).trim();
+                }
+                if (typeof data === 'string' && data.trim()) return data.trim();
+                if (Array.isArray(data) && data.length > 0 && typeof data[0] === 'string') return data[0].trim();
+                
+            } catch (jsonError) {
+                const text = await res.text();
+                if (text.trim()) return String(text).trim();
+            }
+            
+            return ''; 
+
+        } catch (e) {
+            console.error('Error in fetchClientNotes (Network/CORS/etc):', e.message);
+            return `Network error while fetching notes for Client ID ${clientId}. URL: ${CLIENT_NOTES_BASE_URL}${clientId}.`;
+        }
+    }
+
+    // =================================================================
+    // ADAPTED NORMALIZATION FUNCTION
+    // =================================================================
+    function normalize(o) {
+      o = o || {};
+      const finalItem = Array.isArray(o) ? (o.length > 0 ? o[0] : {}) : o;
+
+      const productCode = finalItem.productCode || finalItem.product_code || finalItem.code || 'N/A';
+      const computedImg = getProductImageUrl(productCode);
+
+      return {
+        productCode: productCode,
+        quantity: finalItem.quantityToMake != null ? finalItem.quantityToMake : 'N/A',
+        price: finalItem.price != null ? finalItem.price : 'N/A',
+        description: finalItem.description || finalItem.name || `Product: ${finalItem.productCode || 'N/A'}`,
+        notes: finalItem.notes || 'No product-specific notes provided.',
+        imageUrl: finalItem.image || finalItem.imageUrl || computedImg || '',
+      };
+    }
+
+    // =================================================================
+    // FETCH LOGIC (To get list of sub-orders)
+    // =================================================================
+    async function fetchOrderById(orderId) {
+      try {
+          const DETAIL_URL = DETAIL_API_BASE_URL + encodeURIComponent(orderId);
+          var resDetail = await fetch(DETAIL_URL, { cache: 'no-store' });
+          
+          if (!resDetail.ok) throw new Error('Failed to fetch product details.');
+
+          var detailData = await resDetail.json();
+          
+          let subOrders = [];
+          if (Array.isArray(detailData)) {
+              subOrders = detailData;
+          } else if (detailData && Array.isArray(detailData.items)) {
+              subOrders = detailData.items;
+          } else if (detailData && Array.isArray(detailData.products)) {
+              subOrders = detailData.products;
+          } else if (detailData && Array.isArray(detailData.details)) {
+              subOrders = detailData.details;
+          }
+          
+          return subOrders;
+
+      } catch (e) {
+          console.error('Error fetching product details:', e);
+          return []; 
+      }
+    }
+
+    // =================================================================
+    // NEW: Function to render series buttons
+    // =================================================================
+    function renderSeriesButtons(seriesGroups) {
+        const container = document.getElementById('seriesButtonsContainer');
+        container.innerHTML = '';
+        
+        // Add "View All" button
+        const viewAllButton = document.createElement('button');
+        viewAllButton.className = 'view-all-button active';
+        viewAllButton.textContent = 'VIEW ALL';
+        viewAllButton.onclick = function() {
+            selectedSeries = null;
+            selectedFinish = null;
+            document.querySelectorAll('.series-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.finish-button').forEach(btn => btn.classList.remove('active'));
+            viewAllButton.classList.add('active');
+            document.getElementById('finishButtonsContainer').style.display = 'none';
+            renderFilteredProducts();
+        };
+        container.appendChild(viewAllButton);
+        
+        // Add series buttons
+        Object.keys(seriesGroups).forEach(seriesName => {
+            const seriesButton = document.createElement('button');
+            seriesButton.className = 'series-button';
+            seriesButton.textContent = seriesName;
+            seriesButton.onclick = function() {
+                selectedSeries = seriesName;
+                selectedFinish = null;
+                document.querySelectorAll('.series-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.view-all-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.finish-button').forEach(btn => btn.classList.remove('active'));
+                seriesButton.classList.add('active');
+                renderFinishButtons(seriesName);
+                renderFilteredProducts();
+            };
+            container.appendChild(seriesButton);
+        });
+    }
+
+    // =================================================================
+    // NEW: Function to render finish buttons for a series
+    // =================================================================
+    function renderFinishButtons(seriesName) {
+        const container = document.getElementById('finishButtonsContainer');
+        container.innerHTML = '';
+        container.style.display = 'flex';
+        
+        const products = currentSeriesGroups[seriesName];
+        const finishGroups = {};
+        
+        // Group products by finish
+        products.forEach(product => {
+            const finish = getProductFinish(product.productCode);
+            if (!finishGroups[finish.name]) {
+                finishGroups[finish.name] = finish;
+            }
+        });
+        
+        // Add finish buttons
+        Object.keys(finishGroups).forEach(finishName => {
+            const finish = finishGroups[finishName];
+            const finishButton = document.createElement('button');
+            finishButton.className = `finish-button ${finish.class}`;
+            finishButton.textContent = finishName;
+            finishButton.onclick = function() {
+                selectedFinish = finishName;
+                document.querySelectorAll('.finish-button').forEach(btn => btn.classList.remove('active'));
+                finishButton.classList.add('active');
+                renderFilteredProducts();
+            };
+            container.appendChild(finishButton);
+        });
+    }
+
+    // =================================================================
+    // NEW: Function to render filtered products based on selection
+    // =================================================================
+    function renderFilteredProducts() {
+        const container = document.getElementById('orderDetails');
+        container.innerHTML = '';
+
+        if (!selectedSeries && !selectedFinish) {
+            // Show all products
+            renderAllProducts();
+            return;
+        }
+
+        if (selectedSeries && !selectedFinish) {
+            // Show all products of selected series
+            renderSeriesProducts(selectedSeries);
+            return;
+        }
+
+        if (selectedSeries && selectedFinish) {
+            // Show products of selected series and finish
+            renderSeriesFinishProducts(selectedSeries, selectedFinish);
+            return;
+        }
+    }
+
+    // =================================================================
+    // NEW: Function to render all products
+    // =================================================================
+    function renderAllProducts() {
+        const container = document.getElementById('orderDetails');
+        const grid = document.createElement('div');
+        grid.className = 'sub-order-grid';
+        container.appendChild(grid); 
+        
+        // Render series groups
+        Object.keys(currentSeriesGroups).forEach(seriesName => {
+            const seriesGroup = document.createElement('div');
+            seriesGroup.className = 'series-group';
+            
+            const seriesHeader = document.createElement('div');
+            seriesHeader.className = 'series-header';
+            seriesHeader.textContent = `${seriesName} Series`;
+            seriesGroup.appendChild(seriesHeader);
+            
+            const seriesProductsRows = document.createElement('div');
+            seriesProductsRows.className = 'series-products-rows';
+            
+            // Group products by finish within the series
+            const finishGroups = {};
+            currentSeriesGroups[seriesName].forEach(product => {
+                const finish = getProductFinish(product.productCode);
+                if (!finishGroups[finish.name]) {
+                    finishGroups[finish.name] = [];
+                }
+                finishGroups[finish.name].push(product);
+            });
+            
+            // Render each finish group
+            Object.keys(finishGroups).forEach(finishName => {
+                const finishHeader = document.createElement('div');
+                finishHeader.className = 'finish-change-header';
+                finishHeader.textContent = `${finishName} FINISH`;
+                seriesProductsRows.appendChild(finishHeader);
+                
+                const productRows = chunkArray(finishGroups[finishName], 3);
+                
+                productRows.forEach(rowProducts => {
+                    const productRow = document.createElement('div');
+                    productRow.className = 'product-row';
+                    
+                    rowProducts.forEach(product => {
+                        const card = createProductCard(product);
+                        productRow.appendChild(card);
+                    });
+                    
+                    seriesProductsRows.appendChild(productRow);
+                });
+            });
+            
+            seriesGroup.appendChild(seriesProductsRows);
+            grid.appendChild(seriesGroup);
+        });
+        
+        // Render ungrouped products
+        if (currentUngroupedProducts.length > 0) {
+            const ungroupedSection = document.createElement('div');
+            ungroupedSection.className = 'ungrouped-products-section';
+            
+            const ungroupedHeader = document.createElement('div');
+            ungroupedHeader.className = 'other-products-header';
+            ungroupedHeader.textContent = 'Other Products';
+            ungroupedSection.appendChild(ungroupedHeader);
+            
+            const seriesProductsRows = document.createElement('div');
+            seriesProductsRows.className = 'series-products-rows';
+            
+            const ungroupedRows = chunkArray(currentUngroupedProducts, 3);
+            
+            ungroupedRows.forEach(rowProducts => {
+                const productRow = document.createElement('div');
+                productRow.className = 'product-row';
+                
+                rowProducts.forEach(product => {
+                    const card = createProductCard(product);
+                    productRow.appendChild(card);
+                });
+                
+                seriesProductsRows.appendChild(productRow);
+            });
+            
+            ungroupedSection.appendChild(seriesProductsRows);
+            grid.appendChild(ungroupedSection);
+        }
+    }
+
+    // =================================================================
+    // NEW: Function to render products of a specific series
+    // =================================================================
+    function renderSeriesProducts(seriesName) {
+        const container = document.getElementById('orderDetails');
+        const grid = document.createElement('div');
+        grid.className = 'sub-order-grid';
+        container.appendChild(grid);
+        
+        const seriesGroup = document.createElement('div');
+        seriesGroup.className = 'series-group';
+        
+        const seriesHeader = document.createElement('div');
+        seriesHeader.className = 'series-header';
+        seriesHeader.textContent = `${seriesName} Series`;
+        seriesGroup.appendChild(seriesHeader);
+        
+        const seriesProductsRows = document.createElement('div');
+        seriesProductsRows.className = 'series-products-rows';
+        
+        // Group products by finish
+        const finishGroups = {};
+        currentSeriesGroups[seriesName].forEach(product => {
+            const finish = getProductFinish(product.productCode);
+            if (!finishGroups[finish.name]) {
+                finishGroups[finish.name] = [];
+            }
+            finishGroups[finish.name].push(product);
+        });
+        
+        // Render each finish group
+        Object.keys(finishGroups).forEach(finishName => {
+            const finishHeader = document.createElement('div');
+            finishHeader.className = 'finish-change-header';
+            finishHeader.textContent = `${finishName} FINISH`;
+            seriesProductsRows.appendChild(finishHeader);
+            
+            const productRows = chunkArray(finishGroups[finishName], 3);
+            
+            productRows.forEach(rowProducts => {
+                const productRow = document.createElement('div');
+                productRow.className = 'product-row';
+                
+                rowProducts.forEach(product => {
+                    const card = createProductCard(product);
+                    productRow.appendChild(card);
+                });
+                
+                seriesProductsRows.appendChild(productRow);
+            });
+        });
+        
+        seriesGroup.appendChild(seriesProductsRows);
+        grid.appendChild(seriesGroup);
+    }
+
+    // =================================================================
+    // NEW: Function to render products of specific series and finish
+    // =================================================================
+    function renderSeriesFinishProducts(seriesName, finishName) {
+        const container = document.getElementById('orderDetails');
+        const grid = document.createElement('div');
+        grid.className = 'sub-order-grid';
+        container.appendChild(grid);
+        
+        const seriesGroup = document.createElement('div');
+        seriesGroup.className = 'series-group';
+        
+        const seriesHeader = document.createElement('div');
+        seriesHeader.className = 'series-header';
+        seriesHeader.textContent = `${seriesName} Series - ${finishName}`;
+        seriesGroup.appendChild(seriesHeader);
+        
+        const seriesProductsRows = document.createElement('div');
+        seriesProductsRows.className = 'series-products-rows';
+        
+        // Filter products by finish
+        const filteredProducts = currentSeriesGroups[seriesName].filter(product => {
+            const finish = getProductFinish(product.productCode);
+            return finish.name === finishName;
+        });
+        
+        const productRows = chunkArray(filteredProducts, 3);
+        
+        productRows.forEach(rowProducts => {
+            const productRow = document.createElement('div');
+            productRow.className = 'product-row';
+            
+            rowProducts.forEach(product => {
+                const card = createProductCard(product);
+                productRow.appendChild(card);
+            });
+            
+            seriesProductsRows.appendChild(productRow);
+        });
+        
+        seriesGroup.appendChild(seriesProductsRows);
+        grid.appendChild(seriesGroup);
+    }
+    
+    // =================================================================
+    // RENDER FUNCTION (List View - SIMPLE CLIENT NOTES DISPLAY)
+    // =================================================================
+    async function renderSubOrderCards(subOrders) {
+      var container = document.getElementById('orderDetails');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let mainOrder = {};
+      try {
+          const cached = sessionStorage.getItem('selectedOrder');
+          if (cached) mainOrder = JSON.parse(cached);
+      } catch (e) { /* Ignore error */ }
+
+      const SPECIFIC_CLIENT_ID = getClientIdFromOrder(mainOrder);
+      currentClientId = SPECIFIC_CLIENT_ID;
+
+      // 1. TOP CONTEXT (Order ID/Status) - Moved to top of page
+      var headerInfo = document.createElement('div');
+      headerInfo.className = 'header-info';
+      headerInfo.innerHTML = `
+          <span>Main Order ID: <b>${mainOrder.id || getOrderIdFromUrl() || 'N/A'}</b></span>
+      `;
+      var body = document.body;
+      body.insertBefore(headerInfo, body.firstChild);
+      
+      // --- 2. FETCH AND DISPLAY CLIENT NOTES (Top of the List View) ---
+      const clientNotes = await fetchClientNotes(SPECIFIC_CLIENT_ID);
+      currentClientNotes = clientNotes;
+      
+      var notesContainer = document.createElement('div');
+      
+      if (clientNotes && !clientNotes.startsWith('API call failed with status:') && !clientNotes.startsWith('no notes')) {
+          notesContainer.id = 'clientNotesContainer';
+          notesContainer.innerHTML = `
+              <h4>Client Notes</h4>
+              <div class="client-notes-content">${clientNotes}</div>
+          `;
+          container.appendChild(notesContainer);
+      } else if (clientNotes && clientNotes.startsWith('API call failed with status:')) {
+          notesContainer.className = 'notes-fetch-warning';
+          notesContainer.innerHTML = `
+              **No Notes For This Order:** <br>
+              ${clientNotes}
+          `;
+          container.appendChild(notesContainer);
+      } else {
+          notesContainer.className = 'no-notes-placeholder';
+          notesContainer.innerHTML = 'No notes available'; 
+          container.appendChild(notesContainer);
+      }
+
+      if (!subOrders || subOrders.length === 0) {
+        var p = document.createElement('p');
+        p.textContent = 'No product details found for this order.';
+        container.appendChild(p);
+        return;
+      }
+      
+      // NEW: Sort and group products by series
+      const normalizedProducts = subOrders.map(item => normalize(item));
+      const { seriesGroups, ungroupedProducts } = sortAndGroupProducts(normalizedProducts);
+      
+      // Store for filtering
+      currentSeriesGroups = seriesGroups;
+      currentUngroupedProducts = ungroupedProducts;
+      
+      // Render series buttons
+      renderSeriesButtons(seriesGroups);
+      
+      // Initially show all products
+      renderAllProducts();
+    }
+    
+    // =================================================================
+    // NEW: Helper function to create product card
+    // =================================================================
+    function createProductCard(product) {
+        const card = document.createElement('div');
+        card.className = 'sub-order-card';
+        
+        // Get relevant notes for this specific product - USING FIXED FUNCTION
+        const productRelevantNotes = currentClientNotes ? 
+            getProductRelevantNotes(product.productCode, currentClientNotes) : [];
+        
+        // Get finish type for this product
+        const finish = getProductFinish(product.productCode);
+        
+        // ATTACH CLICK HANDLER
+        card.onclick = function() {
+            showProductDetail(product); 
+        };
+        
+        // Image Placeholder Logic
+        const effectiveImg = product.imageUrl || getProductImageUrl(product.productCode);
+        const imageContent = effectiveImg ?
+            `<img src="${effectiveImg}" alt="Product" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.remove(); this.parentNode.textContent='IMG';">` :
+            'IMG';
+
+        // Build product-specific notes HTML - NOW ON TOP OF IMAGE
+        let productNotesHtml = '';
+        if (productRelevantNotes.length > 0) {
+            productNotesHtml = `
+                <div class="product-notes-top">
+                    <h5>Relevant Notes:</h5>
+                    ${productRelevantNotes.map(note => 
+                        `<div class="product-note-item-top">• ${note}</div>`
+                    ).join('')}
+                </div>
+            `;
+        }
+
+        card.innerHTML = `
+            ${productNotesHtml}
+            <div class="finish-badge ${finish.class}">${finish.name}</div>
+            <div class="sub-order-image-placeholder">${imageContent}</div>
+            <div class="details-wrapper">
+                <hr style="border: none; border-top: solid 2px #000000; margin: 8px 0;">
+                <div style="margin: 8px 0;"><span class="label">Product Code:</span> <span class="value">${product.productCode}</span></div>
+                <hr style="border: none; border-top: solid 2px #000000; margin: 8px 0;">
+                <div style="margin: 8px 0;"><span class="label">Quantity:</span> <span class="value">${product.quantity}</span></div>
+                <hr style="border: none; border-top: solid 2px #000000; margin: 8px 0;">
+            </div>
+        `;
+        
+        return card;
+    }
+
+    // =================================================================
+    // DETAIL FUNCTION (Modal View - SIMPLE CLIENT NOTES DISPLAY)
+    // =================================================================
+    function showProductDetail(product) {
+        const detailView = document.getElementById('productDetailView');
+        const content = document.getElementById('productDetailContent');
+        
+        // Get relevant notes for this product - USING FIXED FUNCTION
+        const productRelevantNotes = currentClientNotes ? 
+            getProductRelevantNotes(product.productCode, currentClientNotes) : [];
+        
+        // Get finish type for this product
+        const finish = getProductFinish(product.productCode);
+        
+        // --- Create Client Notes HTML for the modal ---
+        let clientNotesHtml = '';
+        
+        if (currentClientNotes && !currentClientNotes.startsWith('API call failed with status:') && !currentClientNotes.startsWith('no notes')) {
+            clientNotesHtml = `
+                <div class="detail-section" style="border: 2px solid #ffc107; background-color: #fffbe6;">
+                    <h3 style="color: #856404; border-bottom: 1px dashed #ffd772; padding-bottom: 8px;">Client Notes</h3>
+                    <div class="client-notes-content">${currentClientNotes}</div>
+                </div>
+            `;
+        } else if (currentClientNotes && currentClientNotes.startsWith('API call failed with status:')) {
+            clientNotesHtml = `
+                <div class="notes-fetch-warning" style="margin-top: 20px;">
+                    **CLIENT NOTES FETCH FAILED:** <br>
+                    ${currentClientNotes}
+                </div>
+            `;
+        } else {
+            clientNotesHtml = `
+                <div class="no-notes-placeholder" style="margin-top: 0; margin-bottom: 20px; border: none;">
+                    No notes available
+                </div>
+            `;
+        }
+
+        // Add product-specific notes to modal
+        let productSpecificNotesHtml = '';
+        if (productRelevantNotes.length > 0) {
+            productSpecificNotesHtml = `
+                <div class="detail-section" style="border-left: 4px solid #28a745;">
+                    <h3>Notes for ${product.productCode}</h3>
+                    ${productRelevantNotes.map(note => 
+                        `<div style="padding: 8px 0; border-bottom: 1px dashed #e0e0e0;">
+                            <div style="white-space: pre-wrap; color: #555;">${note}</div>
+                        </div>`
+                    ).join('')}
+                </div>
+            `;
+        }
+
+        // Product Image
+        const effectiveDetailImg = product.imageUrl || getProductImageUrl(product.productCode);
+        const imageHtml = effectiveDetailImg ?
+            `<img class="full-detail-image" src="${effectiveDetailImg}" alt="Product Image" onerror="this.remove()">` :
+            `<div class="full-detail-image" style="display: flex; align-items: center; justify-content: center; font-weight: bold;">NO IMAGE</div>`;
+        
+        // Final Display Order
+        content.innerHTML = `
+            ${clientNotesHtml}
+            ${productSpecificNotesHtml}
+            ${imageHtml}
+            
+            <div class="detail-section">
+                <h3>Production & Inventory Details</h3>
+                <div style="margin: 10px 0;"><span class="label">Product Code:</span> <span class="value">${product.productCode}</span></div>
+                <div style="margin: 10px 0;"><span class="label">Finish:</span> <span class="value" style="padding: 4px 8px; border-radius: 4px; background: ${finish.class.includes('gold') ? 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)' : finish.class.includes('rose') ? 'linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%)' : finish.class.includes('black') ? 'linear-gradient(135deg, #2c3e50 0%, #34495e 100%)' : finish.class.includes('antique') ? 'linear-gradient(135deg, #8b7355 0%, #a68a64 100%)' : finish.class.includes('diamond') ? 'linear-gradient(135deg, #b9f2ff 0%, #e6f7ff 100%)' : '#95a5a6'}; color: ${finish.class.includes('gold') || finish.class.includes('diamond') ? '#333' : 'white'};">${finish.name}</span></div>
+                <hr style="border: none; border-top: solid 1px  #ccc; margin: 15px 0;">
+                <div style="margin: 10px 0;"><span class="label">Quantity To Make:</span> <span class="value">${product.quantity}</span></div>
+            </div>
+        `;
+        
+        // Show Modal
+        detailView.style.display = 'block';
+        window.scrollTo(0, 0); 
+    }
+
+    function hideProductDetail() {
+        const detailView = document.getElementById('productDetailView');
+        detailView.style.display = 'none';
+    }
+
+    // =================================================================
+    // INIT FUNCTION
+    // =================================================================
+    (async function init() {
+      var orderId = getOrderIdFromUrl();
+      if (!orderId) { renderSubOrderCards(null); return; }
+      var subOrders = await fetchOrderById(orderId);
+      await renderSubOrderCards(subOrders); 
+    })();
+  })();
+  </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="choice.css">
+  <style>
+    /* Your existing CSS remains the same */
+    .client-logo-img {
+      width: 60px; 
+      height: 60px;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+    
+    .header-info {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 20px;
+        font-size: 20px;
+        color: #777;
+    }
+    
+    .sub-order-grid {
+        background: rgb(255, 255, 255);
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(8px); 
+        background-color: #fff3f3;
+        margin-top: 20px;
+    }
+    
+   .sub-order-card {
+    background: rgb(255, 255, 255);
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 250px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: #333;
+    font-weight: 600;
+    transition: transform 0.3s ease;
+}
+    
+    .sub-order-image-placeholder {
+        width: 400px;
+        height: 190px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        flex-shrink: 0;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 1rem;
+        overflow: hidden;
+    }
+    
+    .sub-order-card .details-wrapper {
+        flex-grow: 1;
+        width: 100%;
+        text-align: left;
+    }
+    
+    .sub-order-card div {
+        margin-bottom: 5px;
+    }
+    
+    .sub-order-card .label {
+        font-weight: bold;
+        color: #555;
+        display: inline-block;
+        min-width: 90px; 
+    }
+    
+    .sub-order-card .value {
+        color: #333;
+        font-weight: 600;
+        word-break: break-all;
+    }
+    
+    .back-link {
+        background: rgb(255, 255, 255);
+        border: 2px solid #aa00ff;
+        color: #aa00ff;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 12px 24px;
+        margin-top: 20px;
+        cursor: pointer;
+        text-align: center;
+        display: inline-block;
+        transition: all 0.3s ease;
+        border-radius: 25px;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .back-link:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba(170, 0, 255, 0.4);
+    }
+    
+    .back-link:hover {
+        color: #0056b3;
+        text-decoration: underline;
+    }
+
+    #productDetailView {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff;
+        z-index: 1000;
+        overflow-y: auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    
+    #productDetailView .order-details-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding-top: 0;
+    }
+    
+    .full-detail-image {
+        width: 100%;
+        max-width: 400px;
+        height: 150px;
+        object-fit: contain;
+        background-color: #e9ecef;
+        border-radius: 8px;
+        margin: 20px auto;
+        display: block;
+    }
+    
+    .detail-section {
+        border: 1px solid #eee;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .detail-section h3 {
+        margin-top: 0;
+        color: #333;
+        font-size: 1.1em;
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+    }
+    
+    #productDetailContent h2 {
+        font-size: 1.5em;
+        text-align: center; 
+        margin-top: 0;
+        margin-bottom: 15px;
+        color: #007bff;
+        display: none; 
+    }
+
+    #clientNotesContainer {
+        border: 1px dashed #ffc107;
+        padding: 15px;
+        margin-bottom: 20px;
+        background-color: #fffbe6;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    
+    #clientNotesContainer h4 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        color: #856404;
+        font-size: 16px;
+    }
+    
+    .client-notes-content {
+        white-space: pre-wrap;
+        line-height: 1.5;
+        color: #555;
+        font-family: inherit;
+    }
+    
+    .notes-fetch-warning {
+        border: 2px solid #dc3545;
+        padding: 10px;
+        margin-bottom: 20px;
+        background-color: #f8d7da;
+        color: #721c24;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+    
+    .no-notes-placeholder {
+        padding: 10px 0;
+        font-size: 14px;
+        color: #777;
+        font-style: italic;
+        text-align: center;
+        border-top: 1px dotted #ccc;
+        border-bottom: 1px dotted #ccc;
+        margin-bottom: 20px;
+    }
+
+    .product-notes-top {
+        margin-bottom: 15px;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        border: 2px solid #5a6fdb;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .product-notes-top h5 {
+        margin: 0 0 8px 0;
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+    
+    .product-note-item-top {
+        padding: 6px 0;
+        font-size: 22px;
+        color: white;
+        line-height: 1.3;
+        text-align: center;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+        border-bottom: 1px dashed rgba(255,255,255,0.3);
+    }
+    
+    .product-note-item-top:last-child {
+        border-bottom: none;
+    }
+
+    /* FINISH BADGE STYLES */
+    .finish-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+        z-index: 10;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .finish-rose-gold {
+        background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+    }
+    
+    .finish-jet-black {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+    
+    .finish-cp {
+        background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+    }
+    
+    .finish-rg-black {
+        background: linear-gradient(135deg, #ff6b6b 0%, #2c3e50 100%);
+    }
+    
+    .finish-black {
+        background: linear-gradient(135deg, #1a1a1a 0%, #404040 100%);
+    }
+    
+    .finish-gold {
+        background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        color: #333;
+    }
+    
+    .finish-antique {
+        background: linear-gradient(135deg, #8b7355 0%, #a68a64 100%);
+    }
+    
+    .finish-diamond {
+        background: linear-gradient(135deg, #b9f2ff 0%, #e6f7ff 100%);
+        color: #333;
+    }
+
+    /* FINISH CHANGE HEADER */
+    .finish-change-header {
+        font-size: 1.4em;
+        font-weight: bold;
+        color: #333;
+        margin: 25px 0 15px 0;
+        padding: 12px 15px;
+        text-align: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        border-left: 5px solid #ffd700;
+    }
+
+    /* UPDATED STYLES FOR SERIES GROUPING IN ROWS */
+    .series-group {
+        margin-bottom: 40px;
+        padding: 0 10px;
+    }
+    
+    .series-header {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 20px;
+        padding: 15px;
+        text-align: center;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .other-products-header {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 20px;
+        padding: 15px;
+        text-align: center;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .series-products-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .product-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .ungrouped-products-section {
+        margin-bottom: 40px;
+        padding: 0 10px;
+    }
+
+    .series-divider {
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #ff6b6b, transparent);
+        margin: 30px 0;
+        border: none;
+    }
+
+    /* NEW STYLES FOR SERIES AND FINISH BUTTONS */
+    .series-buttons-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        border: 1px solid #e9ecef;
+    }
+    
+    .series-button {
+        padding: 10px 20px;
+        border: 2px solid #007bff;
+        background: white;
+        color: #007bff;
+        border-radius: 25px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .series-button:hover {
+        background: #007bff;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .series-button.active {
+        background: #007bff;
+        color: white;
+        box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+    }
+    
+    .finish-buttons-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        border: 1px solid #e9ecef;
+        display: none;
+    }
+    
+    .finish-button {
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        border: 2px solid transparent;
+    }
+    
+    .finish-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    
+    .finish-button.active {
+        border: 2px solid #fff;
+        box-shadow: 0 0 0 2px #333;
+    }
+
+    .view-all-button {
+        padding: 10px 20px;
+        border: 2px solid #28a745;
+        background: white;
+        color: #28a745;
+        border-radius: 25px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .view-all-button:hover {
+        background: #28a745;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .view-all-button.active {
+        background: #28a745;
+        color: white;
+        box-shadow: 0 4px 15px rgba(40,167,69,0.3);
+    }
+
+    /* NEW 3D CAROUSEL STYLES */
+    .product-carousel-container {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        margin: 20px 0;
+        perspective: 1000px;
+        display: none;
+    }
+
+    .product-carousel {
+        position: absolute;
+        width: 200px;
+        height: 250px;
+        top: 50%;
+        left: 50%;
+        transform-style: preserve-3d;
+        transform: translate(-50%, -50%) perspective(1000px);
+        animation: autoRun 20s linear infinite;
+    }
+
+    @keyframes autoRun {
+        from {
+            transform: translate(-50%, -50%) perspective(1000px) rotateX(-10deg) rotateY(0deg);
+        }
+        to {
+            transform: translate(-50%, -50%) perspective(1000px) rotateX(-10deg) rotateY(360deg);
+        }
+    }
+
+    .carousel-item {
+        position: absolute;
+        width: 200px;
+        height: 250px;
+        transform-style: preserve-3d;
+        transform: 
+            rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+            translateZ(300px);
+        transition: transform 0.5s ease;
+    }
+
+    .carousel-card {
+        width: 100%;
+        height: 100%;
+        background: white;
+        border-radius: 15px;
+        padding: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        transform-style: preserve-3d;
+        transform: translateZ(20px);
+    }
+
+    .carousel-card .carousel-image {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        background: #f8f9fa;
+    }
+
+    .carousel-card .carousel-code {
+        font-weight: bold;
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 5px;
+    }
+
+    .carousel-card .carousel-quantity {
+        font-size: 12px;
+        color: #666;
+    }
+
+    .carousel-card .carousel-finish {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 4px 8px;
+        border-radius: 15px;
+        font-size: 10px;
+        font-weight: bold;
+        color: white;
+    }
+
+    .carousel-title {
+        text-align: center;
+        font-size: 2em;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* Background pattern for 3D view */
+    .carousel-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #D2D2D2;
+        background-image:
+            repeating-linear-gradient(
+                to right, transparent 0 50px,
+                #25283b11 50px 51px
+            ),
+            repeating-linear-gradient(
+                to bottom, transparent 0 50px,
+                #25283b11 50px 51px
+            );
+        z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="order-details-container">
+    <h1>Product Details</h1>
+    <div id="seriesButtonsContainer" class="series-buttons-container"></div>
+    <div id="finishButtonsContainer" class="finish-buttons-container"></div>
+    
+    <!-- 3D Carousel Container -->
+    <div id="productCarouselContainer" class="product-carousel-container">
+        <div class="carousel-background"></div>
+        <div id="carouselTitle" class="carousel-title"></div>
+        <div id="productCarousel" class="product-carousel"></div>
+    </div>
+    
+    <div id="orderDetails"></div>
+    <button class="back-link" id="backBtn"> Back </button>
+  </div>
+
+  <div id="productDetailView" style="display: none;">
+    <button id="closeDetailBtn" class="back-link">← Back</button>
+    <div id="productDetailContent" class="order-details-container">
+        </div>
+  </div>
+
+  <script> 
+  (function() {
+    function goBack() {
+      window.location.href = 'choice.html';
+    }
+    var backBtn = document.getElementById('backBtn');
+    if (backBtn) backBtn.addEventListener('click', goBack);
+
+    var closeDetailBtn = document.getElementById('closeDetailBtn');
+    if (closeDetailBtn) closeDetailBtn.addEventListener('click', hideProductDetail);
+
+    function getOrderIdFromUrl() {
+      var params = new URLSearchParams(window.location.search);
+      return params.get('orderId');
+    }
+
+   // =================================================================
+// FIXED SERIES MAPPING - WITH SERIES NAMES FOR MATCHING
+// =================================================================
+const seriesMap = {
+   'RATTON': 'RTO',   'ASSCHER': 'ASC', 'GIZA': 'GIA',
+    'PAN': 'PAN',      'MANZA': 'MZA',   'UVA': 'UVA',
+    'SPINAL': 'SPL',   'OLIVIA': 'OLI', 'OPAL': 'OPL',
+    'EIFFEL': 'EFL',   'TORO': 'TRO',   'CONCRO': 'CRO',
+    'TOPAZ': 'TPZ',    'ORBIT': 'ORB',   'CRYSTAL': 'CRT',
+    'RUBY': 'RN',      'RHYNO': 'RyN','CERAMIC':'CERAMIC', 
+    'GLASS': 'GLASS','GRAB BAR':'GRAB BAR','TOILET BRUSH ':' TOILET BRUSH HOLDER',
+    'KHUTI':'KHUTI','CORER&SHELF PVD ':'R-','CORER&SHELF HEAVY':'H-',
+    'TUMBLER': 'PYR-03',   'LSD': 'PYR-07',   'SOAP DISH': '-02'
+};
+
+// =================================================================
+// FINISH TYPE MAPPING - FIXED VERSION
+// =================================================================
+const finishMap = {
+    'R-': { name: 'ROSE GOLD', class: 'finish-rose-gold' },
+    'ZB-': { name: 'JET BLACK', class: 'finish-jet-black' },
+    'ZBH': { name: 'JET BLACK', class: 'finish-jet-black' },
+    'D': { name: 'RG/BLACK', class: 'finish-rg-black' },
+    'B': { name: 'BLACK', class: 'finish-black' },
+    'G-': { name: 'GOLD', class: 'finish-gold' },
+    'AB-': { name: 'ANTIQUE FINISH', class: 'finish-antique' },
+    'GH': { name: 'GOLD', class: 'finish-gold' },
+    'R': { name: 'ROSE GOLD', class: 'finish-rose-gold' },
+    'G': { name: 'GOLD', class: 'finish-gold' },
+    'ZB': { name: 'JET BLACK', class: 'finish-jet-black' },
+    'AB': { name: 'ANTIQUE FINISH', class: 'finish-antique' }
+};
+
+// Default finish for products without prefix
+const defaultFinish = { name: 'CP', class: 'finish-cp' };
+
+// =================================================================
+// FUNCTION TO GET FINISH TYPE FROM PRODUCT CODE - FIXED VERSION
+// =================================================================
+function getProductFinish(productCode) {
+    if (!productCode) return defaultFinish;
+    
+    const productCodeUpper = productCode.toUpperCase().trim();
+    
+    // NEW: If product starts with R- AND contains X, use CP finish
+    if (productCodeUpper.startsWith('R-') && productCodeUpper.includes('X')) {
+        return defaultFinish;
+    }
+    
+    // Check for multi-character prefixes with hyphen first
+    const prefixesWithHyphen = ['R-', 'G-', 'ZB-', 'AB-'];
+    for (const prefix of prefixesWithHyphen) {
+        if (productCodeUpper.startsWith(prefix)) {
+            return finishMap[prefix];
+        }
+    }
+    
+    // Check for other multi-character prefixes
+    const multiCharPrefixes = ['ZBH', 'GH', 'ZB', 'AB'];
+    for (const prefix of multiCharPrefixes) {
+        if (productCodeUpper.startsWith(prefix)) {
+            return finishMap[prefix];
+        }
+    }
+    
+    // Check for single character prefixes
+    const firstChar = productCodeUpper.charAt(0);
+    const singleCharPrefixes = ['R', 'G', 'B', 'D'];
+    for (const prefix of singleCharPrefixes) {
+        if (firstChar === prefix) {
+            return finishMap[prefix];
+        }
+    }
+    
+    return defaultFinish;
+}
+
+// =================================================================
+// FIXED: Get relevant notes for a specific product - SHOW ONLY MATCHING LINES
+// =================================================================
+function getProductRelevantNotes(productCode, clientNotes) {
+    if (!productCode || !clientNotes) return [];
+    
+    const relevantNotes = [];
+    const productCodeUpper = productCode.toUpperCase();
+    
+    // Split notes into individual sub-notes (each line)
+    const subNotes = clientNotes.split('\n')
+        .map(note => note.trim())
+        .filter(note => note.length > 0 && note !== '.');
+    
+    // Find which series this product belongs to
+    let matchedSeries = '';
+    Object.keys(seriesMap).forEach(seriesName => {
+        const seriesCode = seriesMap[seriesName];
+        if (productCodeUpper.includes(seriesCode.toUpperCase())) {
+            matchedSeries = seriesName;
+        }
+    });
+    
+    // If we found a matching series, look for notes containing that series name
+    if (matchedSeries) {
+        subNotes.forEach(note => {
+            // Check if note contains the series name (case insensitive)
+            if (note.toUpperCase().includes(matchedSeries.toUpperCase())) {
+                relevantNotes.push(note);
+            }
+        });
+    }
+    
+    return relevantNotes;
+}
+
+    // =================================================================
+    // CONFIGURATION - API ENDPOINTS
+    // =================================================================
+    var LIST_API_URL = 'http://192.168.1.69:5501/orders_by_line/1';
+    var DETAIL_API_BASE_URL = 'http://192.168.1.69:5501/order_details/';
+    var CLIENT_NOTES_BASE_URL = 'http://192.168.1.69:5501/client_notes/';
+    var PRODUCT_IMAGE_BASE_URL = 'http://192.168.1.69:5501/static/images/Product_Images/';
+
+    function getProductImageUrl(code) {
+        if (!code) return '';
+        var c = String(code).trim();
+        if (!c || c.toUpperCase() === 'N/A') return '';
+        return PRODUCT_IMAGE_BASE_URL + encodeURIComponent(c) + '.png';
+    }
+    
+    // =================================================================
+    // NEW: Function to determine which series a product belongs to
+    // =================================================================
+    function getProductSeries(productCode) {
+        if (!productCode) return null;
+        
+        const productCodeUpper = productCode.toUpperCase();
+        
+        // Check each series mapping
+        for (const [seriesName, seriesCode] of Object.entries(seriesMap)) {
+            // Skip the excluded series (TUMBLER, LSD, SOAP DISH)
+            if (['TUMBLER', 'LSD', 'SOAP DISH'].includes(seriesName)) continue;
+            
+            if (productCodeUpper.includes(seriesCode.toUpperCase())) {
+                return seriesName;
+            }
+        }
+        
+        return null;
+    }
+    
+    // =================================================================
+    // NEW: Function to sort products by series and product code
+    // =================================================================
+    function sortAndGroupProducts(products) {
+        // Group products by series
+        const seriesGroups = {};
+        const ungroupedProducts = [];
+        
+        products.forEach(product => {
+            const series = getProductSeries(product.productCode);
+            
+            if (series) {
+                if (!seriesGroups[series]) {
+                    seriesGroups[series] = [];
+                }
+                seriesGroups[series].push(product);
+            } else {
+                ungroupedProducts.push(product);
+            }
+        });
+        
+        // Sort products within each series by product code
+        Object.keys(seriesGroups).forEach(series => {
+            seriesGroups[series].sort((a, b) => {
+                return a.productCode.localeCompare(b.productCode);
+            });
+        });
+        
+        return { seriesGroups, ungroupedProducts };
+    }
+
+    // =================================================================
+    // NEW: Function to chunk array into rows
+    // =================================================================
+    function chunkArray(array, chunkSize) {
+        const chunks = [];
+        for (let i = 0; i < array.length; i += chunkSize) {
+            chunks.push(array.slice(i, i + chunkSize));
+        }
+        return chunks;
+    }
+    
+    // =================================================================
+    // Scope variables to store Client Notes
+    // =================================================================
+    let currentClientNotes = '';
+    let currentClientId = ''; 
+    let currentSeriesGroups = {};
+    let currentUngroupedProducts = [];
+    let selectedSeries = null;
+    let selectedFinish = null;
+
+    // =================================================================
+    // Utility to extract Client ID from the selected order object.
+    // =================================================================
+    function getClientIdFromOrder(order) {
+        if (!order) return '';
+        return String(order.clientId || order.client_id || order.client || '').trim();
+    }
+
+    // =================================================================
+    // CLIENT NOTES FETCHING (Uses the specific Client ID)
+    // =================================================================
+    async function fetchClientNotes(clientId) {
+        if (!clientId) {
+            console.error('CLIENT_ID is empty. Cannot fetch notes.');
+            return '';
+        }
+        
+        try {
+            const NOTES_URL = CLIENT_NOTES_BASE_URL + encodeURIComponent(clientId);
+            var res = await fetch(NOTES_URL, { cache: 'no-store' });
+            
+            if (!res.ok) {
+                return `no notes for this order: `;
+            }
+            
+            try {
+                const data = await res.clone().json(); 
+                
+                if (data && (data.notes || data.clientNotes)) {
+                    return String(data.notes || data.clientNotes).trim();
+                }
+                if (typeof data === 'string' && data.trim()) return data.trim();
+                if (Array.isArray(data) && data.length > 0 && typeof data[0] === 'string') return data[0].trim();
+                
+            } catch (jsonError) {
+                const text = await res.text();
+                if (text.trim()) return String(text).trim();
+            }
+            
+            return ''; 
+
+        } catch (e) {
+            console.error('Error in fetchClientNotes (Network/CORS/etc):', e.message);
+            return `Network error while fetching notes for Client ID ${clientId}. URL: ${CLIENT_NOTES_BASE_URL}${clientId}.`;
+        }
+    }
+
+    // =================================================================
+    // ADAPTED NORMALIZATION FUNCTION
+    // =================================================================
+    function normalize(o) {
+      o = o || {};
+      const finalItem = Array.isArray(o) ? (o.length > 0 ? o[0] : {}) : o;
+
+      const productCode = finalItem.productCode || finalItem.product_code || finalItem.code || 'N/A';
+      const computedImg = getProductImageUrl(productCode);
+
+      return {
+        productCode: productCode,
+        quantity: finalItem.quantityToMake != null ? finalItem.quantityToMake : 'N/A',
+        price: finalItem.price != null ? finalItem.price : 'N/A',
+        description: finalItem.description || finalItem.name || `Product: ${finalItem.productCode || 'N/A'}`,
+        notes: finalItem.notes || 'No product-specific notes provided.',
+        imageUrl: finalItem.image || finalItem.imageUrl || computedImg || '',
+      };
+    }
+
+    // =================================================================
+    // FETCH LOGIC (To get list of sub-orders)
+    // =================================================================
+    async function fetchOrderById(orderId) {
+      try {
+          const DETAIL_URL = DETAIL_API_BASE_URL + encodeURIComponent(orderId);
+          var resDetail = await fetch(DETAIL_URL, { cache: 'no-store' });
+          
+          if (!resDetail.ok) throw new Error('Failed to fetch product details.');
+
+          var detailData = await resDetail.json();
+          
+          let subOrders = [];
+          if (Array.isArray(detailData)) {
+              subOrders = detailData;
+          } else if (detailData && Array.isArray(detailData.items)) {
+              subOrders = detailData.items;
+          } else if (detailData && Array.isArray(detailData.products)) {
+              subOrders = detailData.products;
+          } else if (detailData && Array.isArray(detailData.details)) {
+              subOrders = detailData.details;
+          }
+          
+          return subOrders;
+
+      } catch (e) {
+          console.error('Error fetching product details:', e);
+          return []; 
+      }
+    }
+
+    // =================================================================
+    // NEW: Function to render series buttons
+    // =================================================================
+    function renderSeriesButtons(seriesGroups) {
+        const container = document.getElementById('seriesButtonsContainer');
+        container.innerHTML = '';
+        
+        // Add "View All" button
+        const viewAllButton = document.createElement('button');
+        viewAllButton.className = 'view-all-button active';
+        viewAllButton.textContent = 'VIEW ALL';
+        viewAllButton.onclick = function() {
+            selectedSeries = null;
+            selectedFinish = null;
+            document.querySelectorAll('.series-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.finish-button').forEach(btn => btn.classList.remove('active'));
+            viewAllButton.classList.add('active');
+            document.getElementById('finishButtonsContainer').style.display = 'none';
+            document.getElementById('productCarouselContainer').style.display = 'none';
+            document.getElementById('orderDetails').style.display = 'block';
+            renderAllProducts();
+        };
+        container.appendChild(viewAllButton);
+        
+        // Add series buttons
+        Object.keys(seriesGroups).forEach(seriesName => {
+            const seriesButton = document.createElement('button');
+            seriesButton.className = 'series-button';
+            seriesButton.textContent = seriesName;
+            seriesButton.onclick = function() {
+                selectedSeries = seriesName;
+                selectedFinish = null;
+                document.querySelectorAll('.series-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.view-all-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.finish-button').forEach(btn => btn.classList.remove('active'));
+                seriesButton.classList.add('active');
+                document.getElementById('productCarouselContainer').style.display = 'none';
+                document.getElementById('orderDetails').style.display = 'block';
+                renderFinishButtons(seriesName);
+                renderSeriesProducts(seriesName);
+            };
+            container.appendChild(seriesButton);
+        });
+    }
+
+    // =================================================================
+    // NEW: Function to render finish buttons for a series
+    // =================================================================
+    function renderFinishButtons(seriesName) {
+        const container = document.getElementById('finishButtonsContainer');
+        container.innerHTML = '';
+        container.style.display = 'flex';
+        
+        const products = currentSeriesGroups[seriesName];
+        const finishGroups = {};
+        
+        // Group products by finish
+        products.forEach(product => {
+            const finish = getProductFinish(product.productCode);
+            if (!finishGroups[finish.name]) {
+                finishGroups[finish.name] = finish;
+            }
+        });
+        
+        // Add finish buttons
+        Object.keys(finishGroups).forEach(finishName => {
+            const finish = finishGroups[finishName];
+            const finishButton = document.createElement('button');
+            finishButton.className = `finish-button ${finish.class}`;
+            finishButton.textContent = finishName;
+            finishButton.onclick = function() {
+                selectedFinish = finishName;
+                document.querySelectorAll('.finish-button').forEach(btn => btn.classList.remove('active'));
+                finishButton.classList.add('active');
+                
+                // Show 3D carousel for this finish
+                show3DCarousel(seriesName, finishName);
+            };
+            container.appendChild(finishButton);
+        });
+    }
+
+    // =================================================================
+    // NEW: Function to show 3D carousel for selected finish
+    // =================================================================
+    function show3DCarousel(seriesName, finishName) {
+        const carouselContainer = document.getElementById('productCarouselContainer');
+        const carousel = document.getElementById('productCarousel');
+        const carouselTitle = document.getElementById('carouselTitle');
+        
+        // Hide regular product view
+        document.getElementById('orderDetails').style.display = 'none';
+        
+        // Show carousel
+        carouselContainer.style.display = 'block';
+        carouselTitle.textContent = `${seriesName} - ${finishName}`;
+        
+        // Get products for this finish
+        const filteredProducts = currentSeriesGroups[seriesName].filter(product => {
+            const finish = getProductFinish(product.productCode);
+            return finish.name === finishName;
+        });
+        
+        // Clear previous carousel items
+        carousel.innerHTML = '';
+        
+        // Add products to carousel
+        filteredProducts.forEach((product, index) => {
+            const finish = getProductFinish(product.productCode);
+            const carouselItem = document.createElement('div');
+            carouselItem.className = 'carousel-item';
+            carouselItem.style.setProperty('--position', index + 1);
+            carouselItem.style.setProperty('--quantity', filteredProducts.length);
+            
+            const effectiveImg = product.imageUrl || getProductImageUrl(product.productCode);
+            const imageContent = effectiveImg ?
+                `<img src="${effectiveImg}" alt="Product" class="carousel-image" onerror="this.style.display='none'">` :
+                '<div class="carousel-image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px;">NO IMAGE</div>';
+            
+            carouselItem.innerHTML = `
+                <div class="carousel-card">
+                    <div class="carousel-finish ${finish.class}">${finish.name}</div>
+                    ${imageContent}
+                    <div class="carousel-code">${product.productCode}</div>
+                    <div class="carousel-quantity">Qty: ${product.quantity}</div>
+                </div>
+            `;
+            
+            // Add click handler to show product detail
+            carouselItem.onclick = function() {
+                showProductDetail(product);
+            };
+            
+            carousel.appendChild(carouselItem);
+        });
+    }
+
+    // =================================================================
+    // NEW: Function to render all products
+    // =================================================================
+    function renderAllProducts() {
+        const container = document.getElementById('orderDetails');
+        container.innerHTML = '';
+        const grid = document.createElement('div');
+        grid.className = 'sub-order-grid';
+        container.appendChild(grid); 
+        
+        // Render series groups
+        Object.keys(currentSeriesGroups).forEach(seriesName => {
+            const seriesGroup = document.createElement('div');
+            seriesGroup.className = 'series-group';
+            
+            const seriesHeader = document.createElement('div');
+            seriesHeader.className = 'series-header';
+            seriesHeader.textContent = `${seriesName} Series`;
+            seriesGroup.appendChild(seriesHeader);
+            
+            const seriesProductsRows = document.createElement('div');
+            seriesProductsRows.className = 'series-products-rows';
+            
+            // Group products by finish within the series
+            const finishGroups = {};
+            currentSeriesGroups[seriesName].forEach(product => {
+                const finish = getProductFinish(product.productCode);
+                if (!finishGroups[finish.name]) {
+                    finishGroups[finish.name] = [];
+                }
+                finishGroups[finish.name].push(product);
+            });
+            
+            // Render each finish group
+            Object.keys(finishGroups).forEach(finishName => {
+                const finishHeader = document.createElement('div');
+                finishHeader.className = 'finish-change-header';
+                finishHeader.textContent = `${finishName} FINISH`;
+                seriesProductsRows.appendChild(finishHeader);
+                
+                const productRows = chunkArray(finishGroups[finishName], 3);
+                
+                productRows.forEach(rowProducts => {
+                    const productRow = document.createElement('div');
+                    productRow.className = 'product-row';
+                    
+                    rowProducts.forEach(product => {
+                        const card = createProductCard(product);
+                        productRow.appendChild(card);
+                    });
+                    
+                    seriesProductsRows.appendChild(productRow);
+                });
+            });
+            
+            seriesGroup.appendChild(seriesProductsRows);
+            grid.appendChild(seriesGroup);
+        });
+        
+        // Render ungrouped products
+        if (currentUngroupedProducts.length > 0) {
+            const ungroupedSection = document.createElement('div');
+            ungroupedSection.className = 'ungrouped-products-section';
+            
+            const ungroupedHeader = document.createElement('div');
+            ungroupedHeader.className = 'other-products-header';
+            ungroupedHeader.textContent = 'Other Products';
+            ungroupedSection.appendChild(ungroupedHeader);
+            
+            const seriesProductsRows = document.createElement('div');
+            seriesProductsRows.className = 'series-products-rows';
+            
+            const ungroupedRows = chunkArray(currentUngroupedProducts, 3);
+            
+            ungroupedRows.forEach(rowProducts => {
+                const productRow = document.createElement('div');
+                productRow.className = 'product-row';
+                
+                rowProducts.forEach(product => {
+                    const card = createProductCard(product);
+                    productRow.appendChild(card);
+                });
+                
+                seriesProductsRows.appendChild(productRow);
+            });
+            
+            ungroupedSection.appendChild(seriesProductsRows);
+            grid.appendChild(ungroupedSection);
+        }
+    }
+
+    // =================================================================
+    // NEW: Function to render products of a specific series
+    // =================================================================
+    function renderSeriesProducts(seriesName) {
+        const container = document.getElementById('orderDetails');
+        container.innerHTML = '';
+        const grid = document.createElement('div');
+        grid.className = 'sub-order-grid';
+        container.appendChild(grid);
+        
+        const seriesGroup = document.createElement('div');
+        seriesGroup.className = 'series-group';
+        
+        const seriesHeader = document.createElement('div');
+        seriesHeader.className = 'series-header';
+        seriesHeader.textContent = `${seriesName} Series`;
+        seriesGroup.appendChild(seriesHeader);
+        
+        const seriesProductsRows = document.createElement('div');
+        seriesProductsRows.className = 'series-products-rows';
+        
+        // Group products by finish
+        const finishGroups = {};
+        currentSeriesGroups[seriesName].forEach(product => {
+            const finish = getProductFinish(product.productCode);
+            if (!finishGroups[finish.name]) {
+                finishGroups[finish.name] = [];
+            }
+            finishGroups[finish.name].push(product);
+        });
+        
+        // Render each finish group
+        Object.keys(finishGroups).forEach(finishName => {
+            const finishHeader = document.createElement('div');
+            finishHeader.className = 'finish-change-header';
+            finishHeader.textContent = `${finishName} FINISH`;
+            seriesProductsRows.appendChild(finishHeader);
+            
+            const productRows = chunkArray(finishGroups[finishName], 3);
+            
+            productRows.forEach(rowProducts => {
+                const productRow = document.createElement('div');
+                productRow.className = 'product-row';
+                
+                rowProducts.forEach(product => {
+                    const card = createProductCard(product);
+                    productRow.appendChild(card);
+                });
+                
+                seriesProductsRows.appendChild(productRow);
+            });
+        });
+        
+        seriesGroup.appendChild(seriesProductsRows);
+        grid.appendChild(seriesGroup);
+    }
+    
+    // =================================================================
+    // NEW: Helper function to create product card
+    // =================================================================
+    function createProductCard(product) {
+        const card = document.createElement('div');
+        card.className = 'sub-order-card';
+        
+        // Get relevant notes for this specific product - USING FIXED FUNCTION
+        const productRelevantNotes = currentClientNotes ? 
+            getProductRelevantNotes(product.productCode, currentClientNotes) : [];
+        
+        // Get finish type for this product
+        const finish = getProductFinish(product.productCode);
+        
+        // ATTACH CLICK HANDLER
+        card.onclick = function() {
+            showProductDetail(product); 
+        };
+        
+        // Image Placeholder Logic
+        const effectiveImg = product.imageUrl || getProductImageUrl(product.productCode);
+        const imageContent = effectiveImg ?
+            `<img src="${effectiveImg}" alt="Product" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.remove(); this.parentNode.textContent='IMG';">` :
+            'IMG';
+
+        // Build product-specific notes HTML - NOW ON TOP OF IMAGE
+        let productNotesHtml = '';
+        if (productRelevantNotes.length > 0) {
+            productNotesHtml = `
+                <div class="product-notes-top">
+                    <h5>Relevant Notes:</h5>
+                    ${productRelevantNotes.map(note => 
+                        `<div class="product-note-item-top">• ${note}</div>`
+                    ).join('')}
+                </div>
+            `;
+        }
+
+        card.innerHTML = `
+            ${productNotesHtml}
+            <div class="finish-badge ${finish.class}">${finish.name}</div>
+            <div class="sub-order-image-placeholder">${imageContent}</div>
+            <div class="details-wrapper">
+                <hr style="border: none; border-top: solid 2px #000000; margin: 8px 0;">
+                <div style="margin: 8px 0;"><span class="label">Product Code:</span> <span class="value">${product.productCode}</span></div>
+                <hr style="border: none; border-top: solid 2px #000000; margin: 8px 0;">
+                <div style="margin: 8px 0;"><span class="label">Quantity:</span> <span class="value">${product.quantity}</span></div>
+                <hr style="border: none; border-top: solid 2px #000000; margin: 8px 0;">
+            </div>
+        `;
+        
+        return card;
+    }
+
+    // =================================================================
+    // DETAIL FUNCTION (Modal View - SIMPLE CLIENT NOTES DISPLAY)
+    // =================================================================
+    function showProductDetail(product) {
+        const detailView = document.getElementById('productDetailView');
+        const content = document.getElementById('productDetailContent');
+        
+        // Get relevant notes for this product - USING FIXED FUNCTION
+        const productRelevantNotes = currentClientNotes ? 
+            getProductRelevantNotes(product.productCode, currentClientNotes) : [];
+        
+        // Get finish type for this product
+        const finish = getProductFinish(product.productCode);
+        
+        // --- Create Client Notes HTML for the modal ---
+        let clientNotesHtml = '';
+        
+        if (currentClientNotes && !currentClientNotes.startsWith('API call failed with status:') && !currentClientNotes.startsWith('no notes')) {
+            clientNotesHtml = `
+                <div class="detail-section" style="border: 2px solid #ffc107; background-color: #fffbe6;">
+                    <h3 style="color: #856404; border-bottom: 1px dashed #ffd772; padding-bottom: 8px;">Client Notes</h3>
+                    <div class="client-notes-content">${currentClientNotes}</div>
+                </div>
+            `;
+        } else if (currentClientNotes && currentClientNotes.startsWith('API call failed with status:')) {
+            clientNotesHtml = `
+                <div class="notes-fetch-warning" style="margin-top: 20px;">
+                    **CLIENT NOTES FETCH FAILED:** <br>
+                    ${currentClientNotes}
+                </div>
+            `;
+        } else {
+            clientNotesHtml = `
+                <div class="no-notes-placeholder" style="margin-top: 0; margin-bottom: 20px; border: none;">
+                    No notes available
+                </div>
+            `;
+        }
+
+        // Add product-specific notes to modal
+        let productSpecificNotesHtml = '';
+        if (productRelevantNotes.length > 0) {
+            productSpecificNotesHtml = `
+                <div class="detail-section" style="border-left: 4px solid #28a745;">
+                    <h3>Notes for ${product.productCode}</h3>
+                    ${productRelevantNotes.map(note => 
+                        `<div style="padding: 8px 0; border-bottom: 1px dashed #e0e0e0;">
+                            <div style="white-space: pre-wrap; color: #555;">${note}</div>
+                        </div>`
+                    ).join('')}
+                </div>
+            `;
+        }
+
+        // Product Image
+        const effectiveDetailImg = product.imageUrl || getProductImageUrl(product.productCode);
+        const imageHtml = effectiveDetailImg ?
+            `<img class="full-detail-image" src="${effectiveDetailImg}" alt="Product Image" onerror="this.remove()">` :
+            `<div class="full-detail-image" style="display: flex; align-items: center; justify-content: center; font-weight: bold;">NO IMAGE</div>`;
+        
+        // Final Display Order
+        content.innerHTML = `
+            ${clientNotesHtml}
+            ${productSpecificNotesHtml}
+            ${imageHtml}
+            
+            <div class="detail-section">
+                <h3>Production & Inventory Details</h3>
+                <div style="margin: 10px 0;"><span class="label">Product Code:</span> <span class="value">${product.productCode}</span></div>
+                <div style="margin: 10px 0;"><span class="label">Finish:</span> <span class="value" style="padding: 4px 8px; border-radius: 4px; background: ${finish.class.includes('gold') ? 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)' : finish.class.includes('rose') ? 'linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%)' : finish.class.includes('black') ? 'linear-gradient(135deg, #2c3e50 0%, #34495e 100%)' : finish.class.includes('antique') ? 'linear-gradient(135deg, #8b7355 0%, #a68a64 100%)' : finish.class.includes('diamond') ? 'linear-gradient(135deg, #b9f2ff 0%, #e6f7ff 100%)' : '#95a5a6'}; color: ${finish.class.includes('gold') || finish.class.includes('diamond') ? '#333' : 'white'};">${finish.name}</span></div>
+                <hr style="border: none; border-top: solid 1px  #ccc; margin: 15px 0;">
+                <div style="margin: 10px 0;"><span class="label">Quantity To Make:</span> <span class="value">${product.quantity}</span></div>
+            </div>
+        `;
+        
+        // Show Modal
+        detailView.style.display = 'block';
+        window.scrollTo(0, 0); 
+    }
+
+    function hideProductDetail() {
+        const detailView = document.getElementById('productDetailView');
+        detailView.style.display = 'none';
+    }
+
+    // =================================================================
+    // RENDER FUNCTION (List View - SIMPLE CLIENT NOTES DISPLAY)
+    // =================================================================
+    async function renderSubOrderCards(subOrders) {
+      var container = document.getElementById('orderDetails');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let mainOrder = {};
+      try {
+          const cached = sessionStorage.getItem('selectedOrder');
+          if (cached) mainOrder = JSON.parse(cached);
+      } catch (e) { /* Ignore error */ }
+
+      const SPECIFIC_CLIENT_ID = getClientIdFromOrder(mainOrder);
+      currentClientId = SPECIFIC_CLIENT_ID;
+
+      // 1. TOP CONTEXT (Order ID/Status) - Moved to top of page
+      var headerInfo = document.createElement('div');
+      headerInfo.className = 'header-info';
+      headerInfo.innerHTML = `
+          <span>Main Order ID: <b>${mainOrder.id || getOrderIdFromUrl() || 'N/A'}</b></span>
+      `;
+      var body = document.body;
+      body.insertBefore(headerInfo, body.firstChild);
+      
+      // --- 2. FETCH AND DISPLAY CLIENT NOTES (Top of the List View) ---
+      const clientNotes = await fetchClientNotes(SPECIFIC_CLIENT_ID);
+      currentClientNotes = clientNotes;
+      
+      var notesContainer = document.createElement('div');
+      
+      if (clientNotes && !clientNotes.startsWith('API call failed with status:') && !clientNotes.startsWith('no notes')) {
+          notesContainer.id = 'clientNotesContainer';
+          notesContainer.innerHTML = `
+              <h4>Client Notes</h4>
+              <div class="client-notes-content">${clientNotes}</div>
+          `;
+          container.appendChild(notesContainer);
+      } else if (clientNotes && clientNotes.startsWith('API call failed with status:')) {
+          notesContainer.className = 'notes-fetch-warning';
+          notesContainer.innerHTML = `
+              **No Notes For This Order:** <br>
+              ${clientNotes}
+          `;
+          container.appendChild(notesContainer);
+      } else {
+          notesContainer.className = 'no-notes-placeholder';
+          notesContainer.innerHTML = 'No notes available'; 
+          container.appendChild(notesContainer);
+      }
+
+      if (!subOrders || subOrders.length === 0) {
+        var p = document.createElement('p');
+        p.textContent = 'No product details found for this order.';
+        container.appendChild(p);
+        return;
+      }
+      
+      // NEW: Sort and group products by series
+      const normalizedProducts = subOrders.map(item => normalize(item));
+      const { seriesGroups, ungroupedProducts } = sortAndGroupProducts(normalizedProducts);
+      
+      // Store for filtering
+      currentSeriesGroups = seriesGroups;
+      currentUngroupedProducts = ungroupedProducts;
+      
+      // Render series buttons
+      renderSeriesButtons(seriesGroups);
+      
+      // Initially show all products
+      renderAllProducts();
+    }
+
+    // =================================================================
+    // INIT FUNCTION
+    // =================================================================
+    (async function init() {
+      var orderId = getOrderIdFromUrl();
+      if (!orderId) { renderSubOrderCards(null); return; }
+      var subOrders = await fetchOrderById(orderId);
+      await renderSubOrderCards(subOrders); 
+    })();
+  })();
+  </script>
+</body>
+</html> */
